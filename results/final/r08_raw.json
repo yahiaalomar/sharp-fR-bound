@@ -1,0 +1,197 @@
+{
+ "DESI+CMB": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 85768,
+  "weight": 241181.0,
+  "first_row_logpost_offset": [
+   54.376240639125335,
+   46.47423877165741,
+   56.507891889001066,
+   66.61374146791398
+  ]
+ },
+ "DESI+CMB+Pantheon+": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 100918,
+  "weight": 284415.0,
+  "first_row_logpost_offset": [
+   60.40536779417504,
+   60.51814448467321,
+   66.16478328689286,
+   61.4929210757148
+  ]
+ },
+ "DESI+CMB+Union3": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 108724,
+  "weight": 306890.0,
+  "first_row_logpost_offset": [
+   59.804198850587944,
+   57.55033397979392,
+   58.76391419575046,
+   61.238651757997935
+  ]
+ },
+ "DESI+CMB+DESY5": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 61168,
+  "weight": 170381.0,
+  "first_row_logpost_offset": [
+   36.29731260199541,
+   42.349050209348604,
+   49.919778015199235,
+   51.975138902481945
+  ]
+ },
+ "DESI": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 118374,
+  "weight": 203619.0,
+  "first_row_logpost_offset": [
+   20.301189175228384,
+   7.181426897498239,
+   8.567745266448272,
+   2.4656345058773055
+  ]
+ },
+ "DESI+Pantheon+": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 175366,
+  "weight": 297910.0,
+  "first_row_logpost_offset": [
+   2.6969673384215973,
+   1.2148718350378565,
+   5.645454183865111,
+   4.14607441256579
+  ]
+ },
+ "DESI+Union3": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 158510,
+  "weight": 254986.0,
+  "first_row_logpost_offset": [
+   4.911458641549584,
+   3.6135708866008898,
+   4.520682699277446,
+   31.060918946797102
+  ]
+ },
+ "DESI+DESY5": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 122270,
+  "weight": 191209.0,
+  "first_row_logpost_offset": [
+   8.77895151251376,
+   7.983133763889939,
+   2.6465071582616106,
+   3.085991192995942
+  ]
+ },
+ "DESI+compressed CMB": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 107532,
+  "weight": 539787.0,
+  "first_row_logpost_offset": [
+   13.140657121156869,
+   6.7326462960203965,
+   18.345713133908852,
+   8.071888083481127
+  ]
+ },
+ "DESI+compressed CMB+DESY5": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 27109,
+  "weight": 80759.0,
+  "first_row_logpost_offset": [
+   10.35239826957314,
+   17.760745644983395,
+   8.89841843302186,
+   24.069377281031873
+  ]
+ },
+ "DESI+CMB(no lensing)": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 90898,
+  "weight": 260407.0,
+  "first_row_logpost_offset": [
+   45.19074976682242,
+   52.395120047528835,
+   54.802643967480655,
+   53.705797984313975
+  ]
+ },
+ "DESI+CMB(plik)": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 99985,
+  "weight": 279979.0,
+  "first_row_logpost_offset": [
+   28.61530629514059,
+   7.805188845839928,
+   21.503611905848647,
+   38.76865039899896
+  ]
+ },
+ "DESI+CMB(plik)+DESY5": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 113242,
+  "weight": 318609.0,
+  "first_row_logpost_offset": [
+   55.588102938503006,
+   21.08994334766296,
+   48.28399981637014,
+   32.15608924287283
+  ]
+ },
+ "DESI+CMB(HiLLiPoP)+DESY5": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 168639,
+  "weight": 475293.0,
+  "first_row_logpost_offset": [
+   65.66496387452275,
+   62.960075638562934,
+   70.5958249282057,
+   65.8720012621283
+  ]
+ },
+ "DESI+CMB+DESY5(z>0.1)": {
+  "files": 4,
+  "checksum_ok": 4,
+  "identical": 4,
+  "rows": 67155,
+  "weight": 189679.0,
+  "first_row_logpost_offset": [
+   40.299350844536235,
+   38.14926147425092,
+   45.04096801750285,
+   46.54539899728326
+  ]
+ }
+}

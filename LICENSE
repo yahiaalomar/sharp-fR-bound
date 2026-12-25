@@ -1,0 +1,26 @@
+This repository has no single licence. Three kinds of terms apply.
+
+1. MIT License, full text in LICENSE-MIT.txt
+   Code and setup files: src/, scripts/, tests/, configs/, requirements.txt,
+   .gitignore, .gitattributes
+
+2. Creative Commons Attribution 4.0 International (CC BY 4.0), full text in
+   LICENSE-CC-BY-4.0.txt
+   The author's numerical results and derived data: results/
+   Documentation and metadata: docs/, data/, README.md, CHANGELOG.md,
+   CITATION.cff, .zenodo.json, MANIFEST.sha256
+   Exceptions: data/desi_dr2/SHA256_raw_chains.txt and the acknowledgement
+   text in docs/data_sources.md come from DESI, see below.
+
+3. Copyright 2026 Yahia Al-Omar, all rights reserved
+   Everything in paper/: manuscript, bibliography, figures, tables and numbers.
+   The manuscript is made public here as a preprint. The author keeps the
+   copyright and has granted no exclusive licence.
+
+Third-party material
+   DESI data are not included and are not licensed by the author. Source, terms
+   and required acknowledgement: docs/data_sources.md. The two DESI texts named
+   above keep the terms of their source.
+
+The three licence texts (LICENSE, LICENSE-MIT.txt, LICENSE-CC-BY-4.0.txt) are
+not themselves covered by points 1 to 3.

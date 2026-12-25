@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+out/
+raw/
+# DESI data: not redistributed
+data/desi_dr2/*.npz
+results/stage2_final/posterior/
+# LaTeX
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out

@@ -1,0 +1,38 @@
+{
+ "history": "+DESY5",
+ "zc": 1.0,
+ "lower": "0.02098084380949",
+ "upper": "0.02098084468289",
+ "printed_bracket": [
+  "0.02098084",
+  "0.02098085"
+ ],
+ "width": 8.733848073147e-10,
+ "certified": {
+  "K_enclosure": true,
+  "E_positive": true,
+  "R_positive": true,
+  "Rprime_negative": true,
+  "Hprime_negative": true,
+  "strictly_feasible_point": true,
+  "contact_redshift": false,
+  "Fprime_today_is_zero": false
+ },
+ "bound_on_abs_Fprime_of_the_minimiser": [
+  {
+   "z": 0.0,
+   "abs_Fprime_below": 3.053e-09
+  }
+ ],
+ "trial_max_Fprime_upper": -9.055449525227227e-10,
+ "max_dRdN_upper": -12.113858802495976,
+ "min_E_lower": 0.9999939689000423,
+ "min_R_lower": 7.338112067672775,
+ "max_h_upper": -0.6528268243967745,
+ "subcells": 21,
+ "solution_error": 4.137681697854654e-37,
+ "mu": [
+  0.28611450405751027
+ ],
+ "seconds": 1.3
+}

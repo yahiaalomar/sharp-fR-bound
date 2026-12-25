@@ -1,0 +1,47 @@
+{
+ "history": "+Union3",
+ "example": "chain_density",
+ "density_group": "fixed chain density",
+ "matter_deficit": 0.0,
+ "certified": {
+  "F>0": "every epoch 0 < a <= 1",
+  "f_RR>0": "every epoch 0 < a <= 1",
+  "M^2>0": "every epoch 0 < a <= 1",
+  "F'<0": "every epoch 0 < a <= 1",
+  "R'<0": "every epoch 0 < a <= 1"
+ },
+ "not_certified": [
+  "agreement with any data",
+  "linear growth and lensing",
+  "screening and local tests",
+  "a > 1",
+  "optimality of the amplitude"
+ ],
+ "fR0_enclosure": [
+  "-0.209889859950",
+  "-0.209889859949"
+ ],
+ "Fprime_today_enclosure": [
+  "-0.477847429836",
+  "-0.477847429835"
+ ],
+ "max_Fprime_upper_after_transition_start": -9.475204572115675e-08,
+ "max_dRdN_upper_after_transition_start": -14.191858497072685,
+ "max_m_upper": 0.283798,
+ "max_m_upper_before_transition": 2.9137972461310236e-07,
+ "growing_mode_ratio_at_N1": [
+  "3.35987768670338",
+  "3.35987768670650"
+ ],
+ "phi_at_N1": -1.9885870071057035e-07,
+ "z_N1": 2.680219157191907,
+ "z_N_s": 1483.7063743747804,
+ "subcells": [
+  25,
+  22
+ ],
+ "saved_abs_fR0": 0.20988985994641882,
+ "compared_rows": 1034,
+ "max_abs_fR_minus_saved_profile": 6.49523546059072e-10,
+ "seconds": 8.2
+}

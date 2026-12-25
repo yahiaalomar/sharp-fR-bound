@@ -1,0 +1,38 @@
+{
+ "history": "DESI+CMB",
+ "zc": 1.0,
+ "lower": "0.04646268895259",
+ "upper": "0.04646268979255",
+ "printed_bracket": [
+  "0.04646268",
+  "0.04646269"
+ ],
+ "width": 8.399529710727956e-10,
+ "certified": {
+  "K_enclosure": true,
+  "E_positive": true,
+  "R_positive": true,
+  "Rprime_negative": true,
+  "Hprime_negative": true,
+  "strictly_feasible_point": true,
+  "contact_redshift": false,
+  "Fprime_today_is_zero": false
+ },
+ "bound_on_abs_Fprime_of_the_minimiser": [
+  {
+   "z": 0.0,
+   "abs_Fprime_below": 3.117e-09
+  }
+ ],
+ "trial_max_Fprime_upper": -4.738221270688426e-10,
+ "max_dRdN_upper": -18.757575782055294,
+ "min_E_lower": 0.9999930659385495,
+ "min_R_lower": 5.228955716073462,
+ "max_h_upper": -0.7519739710805737,
+ "subcells": 21,
+ "solution_error": 2.44873487159682e-35,
+ "mu": [
+  0.26948117182493586
+ ],
+ "seconds": 1.3
+}

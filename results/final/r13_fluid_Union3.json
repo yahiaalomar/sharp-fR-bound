@@ -1,0 +1,33 @@
+{
+ "history": "+Union3",
+ "zc": 2.33,
+ "w": -0.95,
+ "certified_lower": "0.008158653230",
+ "certified_upper": "0.008158655803",
+ "trial_parameters": {
+  "b": -2e-09,
+  "w_dust": 0.17347941281287615,
+  "w_rad": 0.034721883582992843,
+  "w_fluid": 5.319821454039351
+ },
+ "max_Fprime_upper": -9.913422282260008e-10,
+ "max_h_upper": -0.6950351313399646,
+ "counterexample_certified": true,
+ "numerical_not_certified": {
+  "K_by_w": {
+   "-1.2": 0.03598413011376245,
+   "-1.05": 0.03598413011376245,
+   "-0.95": 0.008158587245670645,
+   "-0.9": 0.008547246474641668,
+   "-0.8": 0.00932344356985304,
+   "-0.5": 0.011622026730772284,
+   "-0.3333333333333333": 0.014604331045741326,
+   "1.0": 0.03598413011376245
+  },
+  "K_without_fluid": 0.03598413011376245,
+  "K_with_the_history_own_CPL_fluid": -6.217248937900877e-15,
+  "largest_true_dust_density_with_F_equal_1": 0.30769886834525406,
+  "w_CPL_below_minus_1_above_z": 0.44001132717062263,
+  "fRR_condition_dropped_b_free": "unbounded below"
+ }
+}

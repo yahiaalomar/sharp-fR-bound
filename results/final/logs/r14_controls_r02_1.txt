@@ -1,0 +1,1 @@
+(d) r02 with 80/90 digits: lower 0.035984130312031 upper 0.035984131127264 width 8.152e-10 solution error 1.0e-14

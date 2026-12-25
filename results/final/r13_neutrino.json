@@ -1,0 +1,93 @@
+{
+ "m_over_T": 356.6116864257058,
+ "omega_nu_h2_engine": 0.0006448588888158268,
+ "omega_nu_h2_CAMB_formula": 0.0006448261649199094,
+ "conservation_error": 1.358954433428039e-07,
+ "max_difference_to_own_quadrature": 3.9879211044535623e-13,
+ "one_plus_w": {
+  "z0": 1.0000339100126718,
+  "z2p33": 1.0003753771001251
+ },
+ "smallest_singular_value_of_normalised_shapes": 1.3507966051634448e-05,
+ "engine_basis_vs_separate_integration": 2.5165718398056924e-09,
+ "forward_models": {
+  "tried": 70,
+  "used": 60,
+  "min_drop_minus_K": 5.666102669225903e-05,
+  "max_ratio": 0.6437922803787148
+ },
+ "mean_histories": {
+  "DESI+CMB|1.0": {
+   "h2": 0.46,
+   "K_with_neutrino": 0.04646675213563434,
+   "K_same_E_without_neutrino_column": 0.04646675213563434,
+   "K_neutrino_as_dust": 0.046466811632892124,
+   "K_dust_radiation_mean_history": 0.046462688952375,
+   "relative_difference_to_that": 8.745045435287757e-05,
+   "neutrino_amplitude_of_the_minimiser": 0.0
+  },
+  "DESI+CMB|2.33": {
+   "h2": 0.46,
+   "K_with_neutrino": 0.06222472834311876,
+   "K_same_E_without_neutrino_column": 0.06222472834311876,
+   "K_neutrino_as_dust": 0.0622250529452586,
+   "K_dust_radiation_mean_history": 0.06221151637299,
+   "relative_difference_to_that": 0.00021237177453681255,
+   "neutrino_amplitude_of_the_minimiser": 0.0
+  },
+  "+Pantheon+|1.0": {
+   "h2": 0.46,
+   "K_with_neutrino": 0.013801993263225065,
+   "K_same_E_without_neutrino_column": 0.013801993263225065,
+   "K_neutrino_as_dust": 0.0138020583863524,
+   "K_dust_radiation_mean_history": 0.013798620466328,
+   "relative_difference_to_that": 0.0002444300069921468,
+   "neutrino_amplitude_of_the_minimiser": 0.0
+  },
+  "+Pantheon+|2.33": {
+   "h2": 0.46,
+   "K_with_neutrino": 0.016775413556834096,
+   "K_same_E_without_neutrino_column": 0.016775413556834096,
+   "K_neutrino_as_dust": 0.016775544476627324,
+   "K_dust_radiation_mean_history": 0.016769376503971,
+   "relative_difference_to_that": 0.0003600046108849231,
+   "neutrino_amplitude_of_the_minimiser": 0.0
+  },
+  "+Union3|1.0": {
+   "h2": 0.46,
+   "K_with_neutrino": 0.02784090529587524,
+   "K_same_E_without_neutrino_column": 0.02784090529587524,
+   "K_neutrino_as_dust": 0.027840968130692256,
+   "K_dust_radiation_mean_history": 0.027837211613904,
+   "relative_difference_to_that": 0.00013268864793181123,
+   "neutrino_amplitude_of_the_minimiser": 0.0
+  },
+  "+Union3|2.33": {
+   "h2": 0.46,
+   "K_with_neutrino": 0.03599408064024434,
+   "K_same_E_without_neutrino_column": 0.03599408064024434,
+   "K_neutrino_as_dust": 0.035994348608012317,
+   "K_dust_radiation_mean_history": 0.035984130312031,
+   "relative_difference_to_that": 0.0002765199027197074,
+   "neutrino_amplitude_of_the_minimiser": 0.0
+  },
+  "+DESY5|1.0": {
+   "h2": 0.46,
+   "K_with_neutrino": 0.020984386613616457,
+   "K_same_E_without_neutrino_column": 0.020984386613616457,
+   "K_neutrino_as_dust": 0.02098445061822496,
+   "K_dust_radiation_mean_history": 0.020980843809303,
+   "relative_difference_to_that": 0.00016885900041296864,
+   "neutrino_amplitude_of_the_minimiser": 0.0
+  },
+  "+DESY5|2.33": {
+   "h2": 0.46,
+   "K_with_neutrino": 0.02643925596006369,
+   "K_same_E_without_neutrino_column": 0.02643925596006369,
+   "K_neutrino_as_dust": 0.026439480708472907,
+   "K_dust_radiation_mean_history": 0.026430081227004,
+   "relative_difference_to_that": 0.0003471322309185343,
+   "neutrino_amplitude_of_the_minimiser": 0.0
+  }
+ }
+}

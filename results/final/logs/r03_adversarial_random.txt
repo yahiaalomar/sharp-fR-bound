@@ -1,0 +1,1 @@
+488 random models built from F, 400 admissible: smallest (drop - K) 7.3e-05; K/drop median 0.13, 95th percentile 0.545, largest 0.8315; drops 0.00012-0.349

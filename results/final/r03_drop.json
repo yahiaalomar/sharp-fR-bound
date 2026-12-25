@@ -1,0 +1,39 @@
+{
+ "DESI+CMB": {
+  "K": 0.06221146671726441,
+  "no_sign_on_Fprime": -6.477694841697459,
+  "negative_dust": 0.06221146671726441,
+  "negative_radiation": 0.05219647051198617,
+  "extra_fluid_rho_plus_p_ge_0": 0.0
+ },
+ "+Pantheon+": {
+  "K": 0.01676935797250856,
+  "no_sign_on_Fprime": -6.452660290000223,
+  "negative_dust": 0.01676935797250856,
+  "negative_radiation": 0.015914355284480486,
+  "extra_fluid_rho_plus_p_ge_0": 0.0
+ },
+ "+Union3": {
+  "K": 0.03598413011349599,
+  "no_sign_on_Fprime": -6.453221812641659,
+  "negative_dust": 0.03598413011349599,
+  "negative_radiation": 0.03143466555317165,
+  "extra_fluid_rho_plus_p_ge_0": 0.0
+ },
+ "+DESY5": {
+  "K": 0.0264299971612596,
+  "no_sign_on_Fprime": -6.448375483611937,
+  "negative_dust": 0.0264299971612596,
+  "negative_radiation": 0.023852471616542026,
+  "extra_fluid_rho_plus_p_ge_0": 0.0
+ },
+ "R1_sign_change": {
+  "p": [
+   -1.6,
+   0.6,
+   0.3
+  ],
+  "with_Fprime_le_0": 0.013216450245157163,
+  "true_sign": -0.03388196551118028
+ }
+}

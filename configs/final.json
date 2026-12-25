@@ -1,0 +1,12 @@
+{"desi_dr2_means": {"source": "arXiv:2503.14738 Table 5, marginalised posterior means (w0, wa, Omega_m)",
+  "DESI+CMB": [-0.42, -1.75, 0.353], "+Pantheon+": [-0.838, -0.62, 0.3114], "+Union3": [-0.667, -1.09, 0.3275], "+DESY5": [-0.752, -0.86, 0.3191]},
+ "chain_files": {"DESI+CMB": "DESI+CMB", "+Pantheon+": "DESI+CMB+Pantheon+", "+Union3": "DESI+CMB+Union3", "+DESY5": "DESI+CMB+DESY5"},
+ "Omega_r": 9.1e-5,
+ "zc": [1.0, 2.33],
+ "previous_values": {"note": "values quoted in the two earlier audits, used only for comparison",
+  "abs_fR0_CPL_all_z": {"DESI+CMB": 0.531, "+Pantheon+": 0.669, "+Union3": 0.574, "+DESY5": 0.606},
+  "median_K1": {"DESI+CMB": 0.0468, "+Pantheon+": 0.0137, "+Union3": 0.0279, "+DESY5": 0.0208},
+  "median_K2.33": {"DESI+CMB": 0.0634, "+Pantheon+": 0.0173, "+Union3": 0.0366, "+DESY5": 0.0267}},
+ "early_time": {"z_start": 30000.0, "transition_width_N": 0.3, "z_transition": [2.33, 5.0, 10.0]},
+ "complete_history": {"z_c": 2.33, "matter_deficit": {"DESI+CMB": 0.032, "+Pantheon+": 0.028, "+Union3": 0.028, "+DESY5": 0.028}, "widths_N": [0.1, 0.2, 0.35, 0.6, 1.0]},
+ "random_seed": 20261224}

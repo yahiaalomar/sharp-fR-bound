@@ -1,0 +1,4 @@
+{"desi_dr2_means": {"source": "arXiv:2503.14738 Table 5, marginalised posterior means (w0, wa, Omega_m)",
+  "DESI+CMB": [-0.42, -1.75, 0.353], "+Pantheon+": [-0.838, -0.62, 0.3114], "+Union3": [-0.667, -1.09, 0.3275], "+DESY5": [-0.752, -0.86, 0.3191]},
+ "Omega_r": 9.1e-5, "engine_defaults": {"method": "DOP853", "rtol": 1e-9, "atol": 1e-12, "grid_points": 400, "strict_start_a": 1e-8},
+ "zc_baseline": [1.0, 2.33], "random_seeds": {"c3_completions": [1, 2, 3], "d1_desi": [1, 2, 3], "f1_figures": 1}}

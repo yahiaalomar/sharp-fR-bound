@@ -1,0 +1,5 @@
+DESI+CMB    K(2.33)=0.06221 | least drop without f_RR>=0: -6.478 | dust density of any sign: 0.06221 | radiation density of any sign: 0.05220 | arbitrary extra fluid with rho+p>=0: 0.0
++Pantheon+  K(2.33)=0.01677 | least drop without f_RR>=0: -6.453 | dust density of any sign: 0.01677 | radiation density of any sign: 0.01591 | arbitrary extra fluid with rho+p>=0: 0.0
++Union3     K(2.33)=0.03598 | least drop without f_RR>=0: -6.453 | dust density of any sign: 0.03598 | radiation density of any sign: 0.03143 | arbitrary extra fluid with rho+p>=0: 0.0
++DESY5      K(2.33)=0.02643 | least drop without f_RR>=0: -6.448 | dust density of any sign: 0.02643 | radiation density of any sign: 0.02385 | arbitrary extra fluid with rho+p>=0: 0.0
+R' changes sign (w0,wa,Om)=(-1.6, 0.6, 0.3): R'>0 for z<0.482; imposing F'<=0 everywhere gives 0.01322, while f_RR>=0 with the true sign of R' allows -0.03388 -> assumption A4 is needed

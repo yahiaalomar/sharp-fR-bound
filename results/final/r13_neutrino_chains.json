@@ -1,0 +1,82 @@
+{
+ "DESI+CMB|1.0": {
+  "rows": 200,
+  "max_abs_K_minus_stored": 3.7066258951057307e-09,
+  "max_lowering_by_the_neutrino_column": 0.0,
+  "rows_with_neutrino_amplitude": 0,
+  "max_abs_change_if_neutrino_counted_as_dust": 6.95410247164574e-08,
+  "median_K": 0.04529847390714409
+ },
+ "DESI+CMB|2.33": {
+  "rows": 200,
+  "max_abs_K_minus_stored": 3.67853481009206e-09,
+  "max_lowering_by_the_neutrino_column": 9.69680359563796e-06,
+  "rows_with_neutrino_amplitude": 4,
+  "max_abs_change_if_neutrino_counted_as_dust": 9.652475644550407e-06,
+  "median_K": 0.06084554109837237
+ },
+ "+Pantheon+|1.0": {
+  "rows": 200,
+  "max_abs_K_minus_stored": 9.172708148597053e-10,
+  "max_lowering_by_the_neutrino_column": 0.0,
+  "rows_with_neutrino_amplitude": 0,
+  "max_abs_change_if_neutrino_counted_as_dust": 6.702300403560457e-08,
+  "median_K": 0.013897636171306849
+ },
+ "+Pantheon+|2.33": {
+  "rows": 200,
+  "max_abs_K_minus_stored": 1.6013954606819425e-09,
+  "max_lowering_by_the_neutrino_column": 9.780168603867878e-06,
+  "rows_with_neutrino_amplitude": 39,
+  "max_abs_change_if_neutrino_counted_as_dust": 9.736397184489931e-06,
+  "median_K": 0.017675440415104493
+ },
+ "+Union3|1.0": {
+  "rows": 200,
+  "max_abs_K_minus_stored": 1.8190748907187526e-09,
+  "max_lowering_by_the_neutrino_column": 0.0,
+  "rows_with_neutrino_amplitude": 0,
+  "max_abs_change_if_neutrino_counted_as_dust": 6.774058280978323e-08,
+  "median_K": 0.027478084119613833
+ },
+ "+Union3|2.33": {
+  "rows": 200,
+  "max_abs_K_minus_stored": 1.8581447491783365e-09,
+  "max_lowering_by_the_neutrino_column": 9.526852367436334e-06,
+  "rows_with_neutrino_amplitude": 4,
+  "max_abs_change_if_neutrino_counted_as_dust": 9.485487085569844e-06,
+  "median_K": 0.03586681615664267
+ },
+ "+DESY5|1.0": {
+  "rows": 200,
+  "max_abs_K_minus_stored": 9.307089543497682e-10,
+  "max_lowering_by_the_neutrino_column": 0.0,
+  "rows_with_neutrino_amplitude": 0,
+  "max_abs_change_if_neutrino_counted_as_dust": 6.713877287456427e-08,
+  "median_K": 0.020642024807237647
+ },
+ "+DESY5|2.33": {
+  "rows": 200,
+  "max_abs_K_minus_stored": 1.8203616392042932e-09,
+  "max_lowering_by_the_neutrino_column": 8.889794202104895e-06,
+  "rows_with_neutrino_amplitude": 10,
+  "max_abs_change_if_neutrino_counted_as_dust": 8.855772673399542e-06,
+  "median_K": 0.026334108852930527
+ },
+ "+DESY5(z>0.1)|1.0": {
+  "rows": 200,
+  "max_abs_K_minus_stored": 1.6043280037791874e-09,
+  "max_lowering_by_the_neutrino_column": 5.279803978464059e-07,
+  "rows_with_neutrino_amplitude": 1,
+  "max_abs_change_if_neutrino_counted_as_dust": 5.254459060077821e-07,
+  "median_K": 0.01789137524847645
+ },
+ "+DESY5(z>0.1)|2.33": {
+  "rows": 200,
+  "max_abs_K_minus_stored": 1.8519346056677932e-09,
+  "max_lowering_by_the_neutrino_column": 9.755231573649326e-06,
+  "rows_with_neutrino_amplitude": 35,
+  "max_abs_change_if_neutrino_counted_as_dust": 9.710540961549441e-06,
+  "median_K": 0.022544314154369083
+ }
+}

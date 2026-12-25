@@ -1,0 +1,9 @@
+PASS  d(R+f)/dN = F dR/dN for ANY conserved mixture, s = -rho' = 3(rho+p)
+PASS  control: with s = 2(rho+p) it fails
+PASS  F = 1 solves the equation iff s = -E'
+PASS  neutrino: every momentum shell obeys rho' = -3(rho+p)
+PASS  neutrino: m -> 0 gives 3(rho+p) = 4 rho (radiation)
+PASS  neutrino: 3(rho+p)/(3 rho) -> 1 for m a/T -> infinity (dust)
+PASS  neutrino: a^4 s(a) has zero slope at a=0 but grows without limit, so it is not alpha + beta a
+PASS  fluid with constant w: 3(rho+p) = 3(1+w) a^(-3(1+w)) = -rho'
+ALL PASS

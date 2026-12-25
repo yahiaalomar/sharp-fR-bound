@@ -1,0 +1,21 @@
+{
+  "upload_type": "software",
+  "title": "How much must f_R change? Code and results for a sharp finite-interval bound for metric f(R) gravity",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Al-Omar, Yahia",
+      "affiliation": "Department of Physics, Faculty of Sciences, Damascus University, Damascus, Syria",
+      "orcid": "0009-0009-0045-4129"
+    }
+  ],
+  "description": "<p>Code, computer-assisted proofs and numerical results for a sharp lower bound on the fractional decrease of F = 1 + f_R in metric f(R) gravity. The bound follows from the expansion history on a finite redshift interval and is applied to the DESI DR2 expansion histories.</p><p>The proofs and the results for the mean histories can be reproduced from this archive. The results for the DESI chains also need the public chains of the DESI Collaboration, which are not included; a script downloads them. Tested only on Windows 11 with Python 3.13.5.</p><p>Licences: code and setup files MIT; results, derived data, documentation and metadata CC BY 4.0; manuscript, figures and tables in the folder paper: copyright 2026 Yahia Al-Omar, all rights reserved. DESI data are not included and not licensed here. The file LICENSE gives the exact scope.</p>",
+  "access_right": "open",
+  "keywords": ["f(R) gravity", "modified gravity", "dark energy", "expansion history", "DESI", "computer-assisted proof", "interval arithmetic", "linear programming"],
+  "related_identifiers": [
+    {"identifier": "10.1103/tr6y-kpc6", "relation": "references", "resource_type": "publication-article"},
+    {"identifier": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params", "relation": "isDerivedFrom", "resource_type": "dataset"},
+    {"identifier": "https://github.com/yahiaalomar/sharp-fR-bound", "relation": "isSupplementTo", "resource_type": "software"}
+  ]
+}

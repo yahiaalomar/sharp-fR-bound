@@ -1,0 +1,27 @@
+PASS  A1  dS/dR = 0 gives R = 6(H_t + 2H^2)
+PASS  A2  dS/dn = 0 gives the 00 equation
+PASS  A3  dS/da = 0 is 2*(ij equation) - 2*(00 equation), so it adds nothing new
+PASS  A3c same with a wrong sign   (control: must NOT vanish)
+PASS  B1  ij equation  <=>  F''+(h-1)F'+2hF = -(3Om a^-3+4Or a^-4)/E
+PASS  B1c wrong friction term (h+1)   (control: must NOT vanish)
+PASS  B2  converse: d(R+f)/dN = F R' whenever F solves (E*)
+PASS  B3  R/H0^2 = 12E+3E' = 6(H_t+2H^2)/H0^2
+PASS  B4  trace equation follows from 00 and (E*)
+PASS  S1  (P F')' + 2hPF = P (F''+(h-1)F'+2hF), P = sqrt(E)/a
+PASS  S2  u*[E F''+(E'/2-E)F'+E'F] = B' + F*L^dagger u
+PASS  Z1  F = 1 solves (E*) for E = w_d a^-3 + w_r a^-4 + const
+PASS  Z2  there R' = -9 w_d a^-3, so R'<0 needs w_d > 0
+PASS  M1  matter era exponents (5 +- sqrt73)/4
+PASS  M2  radiation era exponents 4, -1
+PASS  M3  matter-era particular solution 2(1+w)/(6w^2+5w-2) X/E
+PASS  M4  radiation-era particular solution -1/(2-3w) X/E
+     matter-era resonance -3w = s+  at w = -sqrt(73)/12 - 5/12 = -1.1286670
+PASS  M5  denominator vanishes there
+PASS  M6  radiation-era source outgrows the mode a^4 exactly for 1-3w > 4, i.e. w < -1
+     at resonance phi_p = (X/E) * c * ln a, c = -0.0903560 -> phi_p>0 and rising toward the past relative to a^s: F' has the sign of c(1+s ln a) > 0 at early times: unstable = True
+PASS  T1  B = -f_R'/[eps_H (1+f_R)] = F'/(hF)
+PASS  T2  (ln F)' = -eps_H B
+PASS  T3  eps_H = -(1/2)(ln E)'
+PASS  T4  M^2 = (R/3)(1/m - 1), so M^2>0 <=> 0<m<1
+
+ALL PASS

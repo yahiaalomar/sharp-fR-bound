@@ -1,0 +1,47 @@
+{
+ "history": "DESI+CMB",
+ "example": "adjusted_density",
+ "density_group": "adjusted density",
+ "matter_deficit": 0.032,
+ "certified": {
+  "F>0": "every epoch 0 < a <= 1",
+  "f_RR>0": "every epoch 0 < a <= 1",
+  "M^2>0": "every epoch 0 < a <= 1",
+  "F'<0": "every epoch 0 < a <= 1",
+  "R'<0": "every epoch 0 < a <= 1"
+ },
+ "not_certified": [
+  "agreement with any data",
+  "linear growth and lensing",
+  "screening and local tests",
+  "a > 1",
+  "optimality of the amplitude"
+ ],
+ "fR0_enclosure": [
+  "-0.064055469649",
+  "-0.064055469648"
+ ],
+ "Fprime_today_enclosure": [
+  "-0.000141502009",
+  "-0.000141502007"
+ ],
+ "max_Fprime_upper_after_transition_start": -0.0001415020079093487,
+ "max_dRdN_upper_after_transition_start": -18.766705737722177,
+ "max_m_upper": 0.077865,
+ "max_m_upper_before_transition": 0.0016770906782148582,
+ "growing_mode_ratio_at_N1": [
+  "3.33514482612501",
+  "3.33514482612818"
+ ],
+ "phi_at_N1": -0.0010533938003551345,
+ "z_N1": 2.680219157191907,
+ "z_N_s": 1483.7063743747804,
+ "subcells": [
+  22,
+  22
+ ],
+ "saved_abs_fR0": 0.06405546964763233,
+ "compared_rows": 1034,
+ "max_abs_fR_minus_saved_profile": 8.408414242655482e-11,
+ "seconds": 8.3
+}

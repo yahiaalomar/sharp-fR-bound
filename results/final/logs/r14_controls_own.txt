@@ -1,0 +1,11 @@
+(a) containment violations in 20000 random draws per operation: enclose.py {'mul': 0, 'div': 0, 'exp': 0}; mpmath iv {'mul': 0, 'div': 0, 'exp': 0, 'log': 0, 'pow': 0}, largest relative miss 0
+(a) mpmath iv.exp(-0.7092562690615587) at 40 digits: true value inside = False (exact rational Taylor sum), relative miss 2.1e-45; enclose.py inside = True
+(a) mpmath iv.exp(-0.5263784577814903) at 40 digits: true value inside = False (exact rational Taylor sum), relative miss 2.8e-45; enclose.py inside = True
+(a) mpmath iv.exp(-2.6116911991451106) at 40 digits: true value inside = False (exact rational Taylor sum), relative miss 2.4e-45; enclose.py inside = True
+(b) LCDM history, exact solution F=1, F'=0: enclosure of F(0)-1 = [-9.4e-39, 9.4e-39], F'(0) = [-9.4e-39, 9.4e-39]
+(b) dust only: growing mode a^s enclosed = True, relative width 1.0e-55
+(a) polynomial range and folded product, 3000 random points: 0 violations
+(c) a failed condition raises an exception even with python -O: True
+(c) dust density x 1: F'<0 certified = True
+(c) dust density x 0.999: F'<0 certified = False
+(c) dust density x 0.9999999: F'<0 certified = False

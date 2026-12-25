@@ -1,0 +1,20 @@
+dust+radiation+constant +0.7: K = -1.8e-15
+dust+radiation+constant +0.0: K = -7.1e-15
+dust+radiation+constant -0.1: K = 3.6e-15
+constant w=-1.02: K(2.33) = 1.579e-03 > 0
+constant w=-0.98: K(2.33) = 4.421e-03 > 0
+constant w=-0.9: K(2.33) = 2.251e-02 > 0
+DESI+CMB    K at z_c=[0.1, 0.25, 0.5, 1, 1.5, 2, 2.33, 3]: [0.00033 0.00374 0.01718 0.04646 0.05973 0.06213 0.06221 0.06312] non-decreasing
+   z_c=1.0: largest m = R f_RR/F of the minimiser 0.063; K with M^2>=0 imposed - K = 0.0e+00; F'(0) = 0.0e+00
+   z_c=2.33: largest m = R f_RR/F of the minimiser 0.077; K with M^2>=0 imposed - K = 0.0e+00; F'(0) = 3.6e-15
++Pantheon+  K at z_c=[0.1, 0.25, 0.5, 1, 1.5, 2, 2.33, 3]: [0.00013 0.00139 0.00575 0.0138  0.01636 0.01648 0.01677 0.01797] non-decreasing
+   z_c=1.0: largest m = R f_RR/F of the minimiser 0.036; K with M^2>=0 imposed - K = 0.0e+00; F'(0) = 4.4e-16
+   z_c=2.33: largest m = R f_RR/F of the minimiser 0.039; K with M^2>=0 imposed - K = 0.0e+00; F'(0) = 3.6e-15
++Union3     K at z_c=[0.1, 0.25, 0.5, 1, 1.5, 2, 2.33, 3]: [0.00023 0.00249 0.01083 0.02784 0.03497 0.03585 0.03598 0.03695] non-decreasing
+   z_c=1.0: largest m = R f_RR/F of the minimiser 0.052; K with M^2>=0 imposed - K = 0.0e+00; F'(0) = 0.0e+00
+   z_c=2.33: largest m = R f_RR/F of the minimiser 0.058; K with M^2>=0 imposed - K = 0.0e+00; F'(0) = 0.0e+00
++DESY5      K at z_c=[0.1, 0.25, 0.5, 1, 1.5, 2, 2.33, 3]: [0.00019 0.00197 0.00838 0.02098 0.02584 0.02624 0.02643 0.0275 ] non-decreasing
+   z_c=1.0: largest m = R f_RR/F of the minimiser 0.045; K with M^2>=0 imposed - K = 0.0e+00; F'(0) = 0.0e+00
+   z_c=2.33: largest m = R f_RR/F of the minimiser 0.050; K with M^2>=0 imposed - K = 0.0e+00; F'(0) = 3.6e-15
+CPL histories with R'<0 drawn from a wide box: 109; without any admissible F: 0; example None
+stiff history E=a^-6: K at z_c=.5,1,2.33,5: [0.0311 0.1321 0.4198 0.6916]

@@ -1,0 +1,43 @@
+{
+ "history": "+Union3",
+ "zc": 2.33,
+ "lower": "0.03598413031417",
+ "upper": "0.03598413112726",
+ "printed_bracket": [
+  "0.03598413",
+  "0.03598414"
+ ],
+ "width": 8.130761957166195e-10,
+ "certified": {
+  "K_enclosure": true,
+  "E_positive": true,
+  "R_positive": true,
+  "Rprime_negative": true,
+  "Hprime_negative": true,
+  "strictly_feasible_point": true,
+  "contact_redshift": false,
+  "Fprime_today_is_zero": false
+ },
+ "bound_on_abs_Fprime_of_the_minimiser": [
+  {
+   "z": 0.0,
+   "abs_Fprime_below": 2.368e-09
+  },
+  {
+   "z": 1.82248,
+   "abs_Fprime_below": 1.28e-09
+  }
+ ],
+ "trial_max_Fprime_upper": -6.759769717020877e-10,
+ "max_dRdN_upper": -14.191858497072685,
+ "min_E_lower": 0.9999562327247025,
+ "min_R_lower": 6.945713448383597,
+ "max_h_upper": -0.6950351313399646,
+ "subcells": 38,
+ "solution_error": 1.901870564892783e-35,
+ "mu": [
+  0.34350082183681657,
+  0.6353926691107911
+ ],
+ "seconds": 2.2
+}

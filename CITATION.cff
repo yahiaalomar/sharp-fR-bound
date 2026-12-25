@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: If you use this software or its results, please cite it and the paper.
+type: software
+title: "How much must f_R change? Code and results for a sharp finite-interval bound for metric f(R) gravity"
+version: 1.0.0
+authors:
+  - family-names: Al-Omar
+    given-names: Yahia
+    email: yahia.alomar@damascusuniversity.edu.sy
+    affiliation: "Department of Physics, Faculty of Sciences, Damascus University, Damascus, Syria"
+    orcid: "https://orcid.org/0009-0009-0045-4129"
+abstract: >-
+  Code, computer-assisted proofs and numerical results for a sharp lower bound on the fractional decrease of
+  F = 1 + f_R in metric f(R) gravity, obtained from the expansion history on a finite redshift interval and
+  applied to the DESI DR2 expansion histories. The results for the DESI chains need external DESI data, which are not included.
+keywords:
+  - f(R) gravity
+  - modified gravity
+  - dark energy
+  - expansion history
+  - DESI
+  - computer-assisted proof
+  - interval arithmetic
+  - linear programming
+# No licence field: the code is MIT, results and documentation are CC BY 4.0, the paper is all rights reserved (see LICENSE).
+# In this format a list of licences means a free choice between them, which would be wrong here. See README.md.
+references:
+  - type: article
+    title: "DESI DR2 results. II. Measurements of baryon acoustic oscillations and cosmological constraints"
+    authors:
+      - name: DESI Collaboration
+    journal: Phys. Rev. D
+    volume: 112
+    start: "083515"
+    year: 2025
+    doi: 10.1103/tr6y-kpc6
+repository-code: "https://github.com/yahiaalomar/sharp-fR-bound"
+doi: 10.5281/zenodo.25622137
+date-released: "2026-12-25"
+# To add later: preferred-citation for the published paper.

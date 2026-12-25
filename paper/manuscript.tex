@@ -1,0 +1,420 @@
+% Build:  see docs/reproduction.md of the public repository.  Every computed number is \val{key} from generated/numbers.tex.
+\documentclass[12pt,a4paper]{article}
+\newif\ifanonymous\anonymousfalse   % \anonymoustrue gives the version for double-anonymous review
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+% XeTeX/tectonic only: use a typewriter font that is in the offline cache
+\ifdefined\XeTeXversion\AtBeginDocument{\DeclareFontFamily{TU}{offtt}{}\DeclareFontShape{TU}{offtt}{m}{n}{<->"[lmmono8-regular.otf]"}{}\renewcommand{\ttdefault}{offtt}\DeclareFontFamily{T1}{offtt}{}\DeclareFontShape{T1}{offtt}{m}{n}{<->ssub*offtt/m/n}{}}\fi
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\setlength{\belowcaptionskip}{5pt}
+\linespread{1.1}
+\ifanonymous\hypersetup{pdfauthor={}}\else\hypersetup{pdfauthor={Yahia Al-Omar}}\fi
+\hypersetup{pdftitle={How much must f\_R change? A sharp finite-interval bound for metric f(R) gravity from the expansion history, applied to DESI DR2}}
+\graphicspath{{figures/}}
+\input{generated/numbers.tex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\hfill\rule{1.1ex}{1.1ex}\par\medskip}
+\newcommand{\Fh}{\hat F}
+\newcommand{\LCDM}{$\Lambda$CDM}
+\newcommand{\lsim}{\mathrel{\lower.6ex\hbox{$\stackrel{<}{\scriptstyle\sim}$}}}
+\newcommand{\Mpc}{h\,{\rm Mpc}^{-1}}
+
+\title{How much must $f_R$ change? A sharp finite-interval bound for metric $f(R)$ gravity from the expansion history, applied to DESI DR2}
+\author{\ifanonymous\else Yahia Al-Omar\\[4pt]
+\normalsize Department of Physics, Faculty of Sciences, Damascus University, Damascus, Syria\\[2pt]
+\normalsize E-mail: \href{mailto:yahia.alomar@damascusuniversity.edu.sy}{yahia.alomar@damascusuniversity.edu.sy}\\
+\normalsize ORCID: \href{https://orcid.org/0009-0009-0045-4129}{0009-0009-0045-4129}\fi}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+In metric $f(R)$ gravity with dust and radiation as the only matter, an expansion history that is not exactly that of dust, radiation and a cosmological constant forces $F=1+f_R$ to evolve. We ask how small this evolution can be if the expansion rate is known only on a finite redshift interval $0\le z\le z_c$. For conserved dust and radiation with unknown non-negative densities, $R'<0$, $F>0$ and $f_{RR}\ge0$, the least fractional decrease of $F$ between $z_c$ and today is the value $K(z_c)$ of a linear programme that contains no value of $\Omega_m$ or $\Omega_r$ and no assumption about $z>z_c$. The bound is sharp: the optimum is realised by an actual $f(R)$ on the interval, and an admissible $f(R)$ exists if and only if $K<1$. $K$ vanishes only for dust, radiation and a constant. We prove the extension to further conserved species of known redshift dependence, which covers massive neutrinos; a fluid with an unspecified equation of state would remove the bound. For the four Chevallier--Polarski--Linder (CPL) histories at the mean parameters of the second data release (DR2) of the Dark Energy Spectroscopic Instrument (DESI) we enclose $K$ with a computer-assisted proof: $F$ must decrease by at least \val{K2pc:min}--\val{K2pc:max}\%, depending on the history, between $z=2.33$ and today. Numerical evaluation of $K$ on every sample of the public chains, with their massive neutrino included, gives medians from \val{P2median:pan} to \val{P2median:cmb}. These numbers are properties of the specified expansion histories and of the allowed optimisation domain; they are not an $f(R)$ posterior, not a detection of modified gravity and not an observational exclusion of $f(R)$. Statements about $|f_{R0}|$ itself need assumptions beyond the data. If CPL is extrapolated to all redshifts and $f_R\to0$ in the past, $|f_{R0}|\ge\val{E:cpl:min}$--$\val{E:cpl:max}$; a \LCDM-like early expansion with a slightly different matter density brings the least value to within \val{ratio:min}--\val{ratio:max} times $K$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} $f(R)$ gravity, modified gravity, dynamical dark energy, expansion history, baryon acoustic oscillations, computer-assisted proof, linear programming
+
+\section{Introduction}
+\label{sec:intro}
+Metric $f(R)$ gravity \cite{Buchdahl1970,DeFelice2010} can reproduce almost any expansion history \cite{Song2007,Pogosian2008}. The price is paid elsewhere: the theory has a scalar degree of freedom $f_R={\rm d}f/{\rm d}R$, whose evolution is tied to the difference between the expansion history and that of \LCDM. Baryon acoustic oscillations from the second data release (DR2) of the Dark Energy Spectroscopic Instrument (DESI) \cite{DESIDR2I,DESIDR2II}, combined with the cosmic microwave background and type Ia supernovae, prefer Chevallier--Polarski--Linder (CPL) histories \cite{ChevallierPolarski2001,Linder2003} in which the effective dark energy crosses $w=-1$. This has renewed the interest in modified gravity as a possible origin of such histories \cite{Chakraborty2026,Efstratiou2026,Odintsov2026,Argudo2026,Calderon2026}, in the question whether background data can distinguish it from dark energy \cite{Bamonti2026}, and in modified growth of structure on a CPL background \cite{Toda2026}. We address a narrow question with a definite answer:
+\begin{quote}
+Given $H(z)$ on $0\le z\le z_c$ and nothing else about the expansion, what is the least change of $F=1+f_R$ that a metric $f(R)$ theory with standard matter needs if it is ghost-free ($F>0$) and has $f_{RR}\ge0$?
+\end{quote}
+
+\paragraph{Earlier work.}
+That a deviation from \LCDM\ requires a running $f_R$ is known. Pogosian and Silvestri \cite{Pogosian2008} derived the background equation used here, showed how the early-time amplitude selects a one-parameter family, and discussed $F>0$ and $f_{RR}>0$. Amendola and Tsujikawa \cite{Amendola2008} connected phantom crossing with the deviation parameter $m=Rf_{RR}/F$. Brax et al.\ \cite{Brax2008} and Wang, Hui and Khoury \cite{Wang2012} bounded the opposite direction: if the field excursion is limited by screening, the effective equation of state is close to $-1$ and self-acceleration is excluded. Ceron-Hurtado, He and Li \cite{CeronHurtado2016} argued that even slight departures of the background from \LCDM\ conflict with local tests in $f(R)$ gravity. Nesseris and Perivolaropoulos \cite{Nesseris2007} used the positivity of the scalar kinetic term to restrict expansion histories and the evolution of $G$ in scalar--tensor theories near $z=0$; Gannouji et al.\ \cite{Gannouji2006}, Zucca et al.\ \cite{Zucca2020} and Efstratiou et al.\ \cite{Efstratiou2026} treated phantom or evolving effective dark energy in such theories; Lombriser and Lima \cite{Lombriser2017} determined the least modification that yields self-acceleration at unmodified gravitational-wave speed. Battye, Bolliet and Pace \cite{Battye2018} constrained designer models with constant $w$ with cosmological data. The closest structural precedent is the recent work of Campanella Galanti and Piattella \cite{Campanella2026}. For the exact \LCDM\ expansion with part of the dark matter replaced by geometry they solve the same linear equation for $F$ and find that $F$ must change by at least $0.837(1-\xi)$ between the radiation era and de Sitter space within the stable family.
+
+\paragraph{This paper.}
+We treat an arbitrary history on a \emph{finite} interval, optimise over the unknown densities of dust and radiation \emph{and} over the initial data of $F$ at $z_c$, and prove that the resulting bound is sharp. The matter content is specified throughout: dust, radiation and, for the chains, massive neutrinos. We are not aware of an earlier bound with these properties; Table~\ref{tab:literature} compares the literature that we examined, and we do not claim that no related result exists. Section~\ref{sec:framework} fixes the framework, Sec.~\ref{sec:theorem} contains the theorem and its proof, Sec.~\ref{sec:opt} the optimisation problem, Sec.~\ref{sec:verification} its verification, Sec.~\ref{sec:desi} the application to DESI DR2. Section~\ref{sec:early} shows, conditionally, what completing the history to early times does. Section~\ref{sec:battye} relates the bound to the parameter $B$ of Ref.~\cite{Battye2018}, and Sec.~\ref{sec:limits} lists what the result does not say.
+
+\begin{table}[t]
+\caption{Results on the relation between expansion history and the running of the gravitational scalar. ``Interval'': bound for a history known only on a finite redshift interval. ``Optimised'': over matter densities and initial conditions. $w_{\rm eff}$ and $\Omega_{\rm de}^{\rm eff}$ are the effective dark-energy quantities defined in Ref.~\cite{Brax2008}.}
+\label{tab:literature}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{1.1cm}p{2.5cm}p{4.8cm}p{3.2cm}cp{1.8cm}}
+\hline\hline
+Ref. & Framework & Main result & Assumptions & Interval & Optimised\\ \hline
+\cite{Pogosian2008} & designer $f(R)$ & families of $f(R)$ for given $w$, viability conditions, growth & fixed densities, $f_R\to0$ & no & no\\
+\cite{Amendola2008} & viable $f(R)$ & phantom crossing and size of $m$ & specific viable models & no & no\\
+\cite{Brax2008} & chameleon $f(R)$ & $|1+w_{\rm eff}|\,\Omega_{\rm de}^{\rm eff}<10^{-4}$ out to $z\approx1$, from the thin-shell condition & screening today & no & no\\
+\cite{Wang2012} & chameleon-like scalar--tensor & no self-acceleration; Compton wavelength $\lsim$ Mpc & Milky Way screened & no & no\\
+\cite{Nesseris2007} & scalar--tensor & forbidden sectors of expansion parameters, limit on $\ddot G$ & expansion about $z=0$, $\Omega_m$ prior & no & no\\
+\cite{Lombriser2017} & Horndeski, $c_T=1$ & least modification for self-acceleration, compared with data & self-acceleration, \LCDM-like $H$ & no & partly\\
+\cite{CeronHurtado2016} & $f(R)$ & non-\LCDM\ backgrounds conflict with local tests & local tests & no & no\\
+\cite{Battye2018} & designer $f(R)$, constant $w$ & $B_0<0.006$; $B_0<0.0045$, $|1+w|<0.002$ & $w\in[-1,0]$, CMB+BAO+lensing & no & no\\
+\cite{Zucca2020} & generalised Brans--Dicke & reconstruction for evolving dark energy & sampled Lagrangians & no & no\\
+\cite{Chakraborty2026} & $f(R)$ & a phantom-crossing toy history gives $f_{RR}<0$ & constant statefinder relation & no & no\\
+\cite{Bamonti2026} & designer $f(R)$ & background data cannot separate matter and gravity readings & conceptual & no & no\\
+\cite{Campanella2026} & $f(R)$, exact \LCDM\ $H$ & $|\Delta F|\ge0.837(1-\xi)$, radiation era to de Sitter & \LCDM\ history, de-Sitter regular & no & over one parameter\\
+This work & metric $f(R)$ & $1-F(0)/F(z_c)\ge K$, sharp & (A1)--(A6) & yes & yes\\ \hline\hline
+\end{tabular}
+\end{table}
+
+\section{Framework and notation}
+\label{sec:framework}
+The action is $S=\frac{1}{2\kappa^2}\int{\rm d}^4x\sqrt{-g}\,[R+f(R)]+S_{\rm m}$ with matter minimally coupled to $g_{\mu\nu}$. The background is spatially flat. We use $N=\ln a$, a prime for ${\rm d}/{\rm d}N$, and
+\begin{equation}
+E=\frac{H^2}{H_0^2},\qquad h=\frac{H'}{H}=\frac{E'}{2E},\qquad F=1+f_R,\qquad f_{RR}=\frac{F'}{R'},\qquad \frac{R}{H_0^2}=12E+3E'.
+\end{equation}
+The field equations combine into $-2F\dot H=\kappa^2(\rho+p)+\ddot F-H\dot F$. For dust and radiation,
+\begin{equation}
+F''+(h-1)F'+2hF=-\frac{3\Omega_m a^{-3}+4\Omega_r a^{-4}}{E}.
+\label{eq:master}
+\end{equation}
+Here $\Omega_m$ and $\Omega_r$ are the \emph{true} densities of clustering matter and radiation in units of $3H_0^2/\kappa^2$. They need not equal the parameters of a dark-energy fit to $E$: what a general-relativistic fit calls dark energy is defined by a split that the background alone cannot determine.
+
+Two further quantities appear below:
+\begin{equation}
+m=\frac{Rf_{RR}}{F},\qquad M^2=\frac{F-Rf_{RR}}{3f_{RR}}=\frac{R}{3}\left(\frac1m-1\right),
+\label{eq:mass}
+\end{equation}
+so that for $F,R,f_{RR}>0$ the scalaron mass squared is positive exactly when $0<m<1$. This is the usual de Sitter-type expression; on an evolving background it is an effective quantity.
+
+\section{Assumptions and theorem}
+\label{sec:theorem}
+Let $I=[N_c,0]$ with $N_c=-\ln(1+z_c)$ and $z_c>0$. We assume:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(A1)] metric $f(R)$ gravity on a spatially flat Friedmann background;
+\item[(A2)] minimally coupled, separately conserved dust and radiation with densities $\ge0$, and no other component (relaxed in Proposition~\ref{prop:species});
+\item[(A3)] $E$ is known on $I$, positive and twice continuously differentiable;
+\item[(A4)] $R'<0$ on $I$;
+\item[(A5)] $F>0$ and $f_{RR}\ge0$ on $I$;
+\item[(A6)] $F(N)$ is twice differentiable on $I$.
+\end{itemize}
+Nothing is assumed about $z>z_c$, about the values of $\Omega_m$, $\Omega_r$ and $F(z_c)$, about $M^2$, or about the functional form of $f$.
+
+\begin{lemma}[Equivalence]
+\label{lem:converse}
+Under (A1)--(A3) and (A6), $F$ obeys Eq.~(\ref{eq:master}). Conversely, if (A4) holds, every solution $F$ of Eq.~(\ref{eq:master}) on $I$ with densities $\Omega_m,\Omega_r\ge0$ is ${\rm d}(R+f)/{\rm d}R$ for a function $f$ on $[R(0),R(z_c)]$ that generates the history $E$.
+\end{lemma}
+\begin{proof}
+The first part is the derivation of Eq.~(\ref{eq:master}). For the converse, define $\mathcal L(N)$ (the value of $R+f$) by the $00$ equation,
+\begin{equation}
+\mathcal L=RF-6H^2(F+F')+6H_0^2\left(\Omega_m a^{-3}+\Omega_r a^{-4}\right).
+\end{equation}
+Differentiating and using Eq.~(\ref{eq:master}) gives $\mathcal L'=FR'$. Because $R'<0$, $N\mapsto R$ is invertible, so $\mathcal L$ is a function of $R$ with derivative $F$. By construction the $00$ equation holds, and with matter conservation and Eq.~(\ref{eq:master}) so does the $ij$ equation.
+\end{proof}
+
+Since $F(z_c)>0$, define $\Fh=F/F(z_c)$, $\omega_d=\Omega_m/F(z_c)$ and $\omega_r=\Omega_r/F(z_c)$. Equation~(\ref{eq:master}) is linear and homogeneous in $(F,\Omega_m,\Omega_r)$, hence
+\begin{equation}
+\Fh''+(h-1)\Fh'+2h\Fh=-\frac{3\omega_d a^{-3}+4\omega_r a^{-4}}{E},\qquad \Fh(N_c)=1.
+\label{eq:norm}
+\end{equation}
+Call $(\Fh,\omega_d,\omega_r)$ \emph{feasible} if it satisfies Eq.~(\ref{eq:norm}), $\omega_d,\omega_r\ge0$, $\Fh'\le0$ on $I$ and $\Fh(0)\ge0$. Define
+\begin{equation}
+K(z_c)=\min_{\rm feasible}\left[1-\Fh(0)\right],\qquad K=+\infty\ \text{if nothing is feasible.}
+\label{eq:K}
+\end{equation}
+
+\begin{theorem}
+\label{thm:K}
+Under (A1)--(A6):
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(i)] $1-F(0)/F(z_c)\ge K(z_c)$, where $F(0)$ is today's value.
+\item[(ii)] $K$ depends only on $E$ on $I$ and is unchanged if $E$ is multiplied by a constant.
+\item[(iii)] If the problem is feasible the minimum is attained. If $K<1$, the minimiser times any positive constant is the $F$ of an $f(R)$ on $[R(0),R(z_c)]$ that satisfies (A1)--(A6). The inequality in (i) can therefore not be improved. (With the strict condition $f_{RR}>0$, $K$ is still the greatest lower bound whenever a feasible $\Fh$ with $\Fh'<0$ on $I$ and $\Fh(0)>0$ exists, but it need not be attained.)
+\item[(iv)] An $f(R)$ that satisfies (A1)--(A6) and has the history $E$ on $I$ exists if and only if $K(z_c)<1$.
+\item[(v)] $K=0$ if and only if $E=\omega_d a^{-3}+\omega_r a^{-4}+{\rm const}$ on $I$ with $\omega_d>0$ and $\omega_r\ge0$.
+\item[(vi)] $K(z_c)$ is non-decreasing in $z_c$ (for (A3) and (A4) holding on the larger interval).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) By Lemma~\ref{lem:converse} $\Fh$ obeys Eq.~(\ref{eq:norm}). (A5) gives $F(z_c)>0$, so the normalisation is defined and $\omega_d,\omega_r\ge0$ by (A2). Since $F'=f_{RR}R'$, (A4) and $f_{RR}\ge0$ give $\Fh'\le0$. $F>0$ gives $\Fh(0)>0$. Hence $\Fh$ is feasible, and its objective is at least the minimum.
+
+(ii) $E$ enters only through $h$ and through $\omega_{d,r}/E$. The replacement $E\to cE$, $\omega\to c\,\omega$ maps feasible points to feasible points with the same objective.
+
+(iii) Let $Y,V$ solve the homogeneous equation with $(Y,Y')=(1,0)$ and $(V,V')=(0,1)$ at $N_c$, and let $D,P$ have zero data and the sources $-3a^{-3}/E$ and $-4a^{-4}/E$. Every solution of Eq.~(\ref{eq:norm}) is
+\begin{equation}
+\Fh=Y+bV+\omega_dD+\omega_rP,\qquad b=\Fh'(N_c)\le0.
+\label{eq:param}
+\end{equation}
+The linear map $(b,\omega_d,\omega_r)\mapsto bV+\omega_dD+\omega_rP$ is injective: if the sum vanishes, its derivative at $N_c$ gives $b=0$, and then the source $3\omega_da^{-3}+4\omega_ra^{-4}$ vanishes on $I$, so $\omega_d=\omega_r=0$. Feasible functions satisfy $0\le\Fh\le1$. An injective linear map from a finite-dimensional space has bounded preimages of bounded sets, so the feasible parameters form a bounded set. It is closed because all constraints are non-strict and continuous. The minimum of a continuous function on a non-empty compact set is attained. If $K<1$ the minimiser has $\Fh\ge\Fh(0)=1-K>0$ and $f_{RR}\propto\Fh'/R'\ge0$; by Lemma~\ref{lem:converse} it is generated by an $f(R)$. If $\hat G$ is feasible with $\hat G'<0$ on $I$ and $\hat G(0)>0$, then $(1-\epsilon)\Fh+\epsilon\hat G$ has $f_{RR}>0$ for $0<\epsilon\le1$, and its objective tends to $K$ as $\epsilon\to0$.
+
+(iv) If such an $f(R)$ exists it is feasible with $\Fh(0)>0$, so $K<1$. The converse is (iii).
+
+(v) A feasible $\Fh$ with $\Fh(0)=1$ is non-increasing with equal end values, so $\Fh\equiv1$. Equation~(\ref{eq:norm}) becomes $E'=-(3\omega_da^{-3}+4\omega_ra^{-4})$, which integrates to the stated form with $\omega_d,\omega_r\ge0$. For this form $R'=-9\omega_da^{-3}H_0^2$, so (A4) requires $\omega_d>0$. Conversely, for the stated form $\Fh\equiv1$ is feasible with objective $0$, and the objective is never negative.
+
+(vi) Let $z_1<z_2$ and let $\Fh$ be the minimiser for $z_2$ (if there is none, $K(z_2)=+\infty$). If $\Fh(z_1)=0$, then $\Fh\equiv0$ for $z\le z_1$ and Eq.~(\ref{eq:norm}) forces $\omega_d=\omega_r=0$; uniqueness for the homogeneous equation gives $\Fh\equiv0$, in conflict with $\Fh(z_2)=1$. So $\Fh(z_1)>0$ and $\Fh/\Fh(z_1)$ is feasible for $z_1$. Since $\Fh(z_1)\le1$, $K(z_2)=1-\Fh(0)\ge1-\Fh(0)/\Fh(z_1)\ge K(z_1)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:fr0}
+If in addition $f_R(z_c)\le0$, then $|f_{R0}|\ge K(z_c)$.
+\end{corollary}
+\begin{proof}
+$F(0)\le(1-K)F(z_c)\le1-K$.
+\end{proof}
+
+\paragraph{Where the conditions are used.}
+$R'<0$ enters twice: it makes $f$ a single-valued function of $R$, and it turns $f_{RR}\ge0$ into $\Fh'\le0$. If $R'$ changes sign, $\Fh'\le0$ is the wrong condition: for $(w_0,w_a,\Omega_m)=(-1.6,0.6,0.30)$ it would give \val{sign:a}, while with the correct sign pattern the minimum is \val{sign:b} and $F$ may even increase. $F>0$ allows the normalisation and bounds the feasible set. $f_{RR}\ge0$ is indispensable: without it $F$ may increase and there is no bound. In case (v), (A4) reads $R'=-9\omega_da^{-3}H_0^2<0$, which is the condition $\omega_d>0$ stated there; a history of radiation and a constant alone is outside the theorem. The condition $M^2\ge0$ is not assumed. For $R>0$ it is also linear and homogeneous in $F$, $F'\ge(R'/R)F$, and can be added to the programme; in the eight cases below, where $R>0$, we find numerically that it changes nothing, because the minimisers have $m\le\val{mmax}$.
+
+\paragraph{What minimising over the densities means.}
+$K$ is the least decrease over all non-negative densities. It is not the value at the density parameters that a dark-energy fit assigns to matter and radiation, and it need not be reached at realistic densities. $K$ is also not free of cosmological parameters in the statistical sense: $E(z)$ is itself inferred from data within a parametrisation, here CPL.
+
+\subsection*{Further conserved species}
+\begin{proposition}
+\label{prop:species}
+Replace (A2) by: the matter consists of $n$ minimally coupled, separately conserved species with $3(\rho_i+p_i)=\Omega_is_i(a)$ in units of $3H_0^2/\kappa^2$, where the $s_i$ are \emph{known} continuous functions, linearly independent on every subinterval of $I$ of positive length, and the constant amplitudes $\Omega_i\ge0$ are unknown. Let $K_n$ be the minimum (\ref{eq:K}) with the source $-\sum_i\omega_is_i/E$ in Eq.~(\ref{eq:norm}). Then Theorem~\ref{thm:K} holds with $K_n$ in place of $K$; in (v) the history becomes $E=\sum_i\omega_i\sigma_i+{\rm const}$ with $\sigma_i'=-s_i$ and $\omega_i\ge0$, where $E$ must satisfy (A4) as before; no particular amplitude is required to be positive. If dust and radiation are among the species, $K_n\le K$.
+\end{proposition}
+\begin{proof}
+Matter enters the field equations only through the total density and pressure. The source of Eq.~(\ref{eq:master}) becomes $-\sum_i\Omega_is_i/E$, and $\mathcal L'=FR'$ in Lemma~\ref{lem:converse} uses only $\rho'=-3(\rho+p)$. The equation stays linear and homogeneous in $(F,\Omega_1,\dots,\Omega_n)$, so (i), (ii) and (iv) are unchanged. In (iii) and (vi) the independence of $a^{-3}$ and $a^{-4}$ is replaced by that of the $s_i$: if $\sum_i\omega_is_i$ vanishes on $I$ or on $[N_1,0]$, all $\omega_i=0$. In (v), $\Fh\equiv1$ gives $E'=-\sum_i\omega_is_i$ with $\omega_i\ge0$, and (A4) is a condition on this sum, not on a single species. Finally, a feasible point of the original problem stays feasible if the new amplitudes are set to zero.
+\end{proof}
+
+\paragraph{Massive neutrinos.}
+A decoupled eigenstate of mass $m_\nu$ with the relativistic Fermi--Dirac distribution in the comoving momentum has, with $y=m_\nu a/T_{\nu0}$ and $\varepsilon=\sqrt{q^2+y^2}$,
+\begin{equation}
+\rho_\nu\propto a^{-4}\int_0^\infty\frac{q^2\,\varepsilon\,{\rm d}q}{e^q+1},\qquad s_\nu\propto a^{-4}\int_0^\infty\frac{q^2\,{\rm d}q}{e^q+1}\left(3\varepsilon+\frac{q^2}{\varepsilon}\right).
+\label{eq:nu}
+\end{equation}
+Each momentum shell obeys $\rho'=-3(\rho+p)$. The shape $s_\nu$ is fixed by $m_\nu/T_{\nu0}$. It is neither dust nor radiation, but it is independent of both on every subinterval: $g=a^4s_\nu$ is real-analytic for $a>0$, so if it were $\alpha+\beta a$ on a subinterval it would be so for all $a>0$; but its slope tends to zero for $a\to0$ while $g$ grows without limit. Proposition~\ref{prop:species} therefore applies to dust, radiation and massive neutrinos.
+
+\paragraph{Other fluids.}
+The proposition also covers a fluid with a \emph{prescribed} equation of state, but the bound can become much weaker (Table~\ref{tab:assumptions}). It does not cover an unspecified one. If $E'\le0$ on $I$, general relativity with a constant and a conserved fluid with $3(\rho_X+p_X)=-E'\ge0$, in the same units, has the history $E$ and constant $F$. This does not contradict Theorem~\ref{thm:K}, since it violates (A2); it shows that (A2) is needed.
+
+\section{Optimisation formulation}
+\label{sec:opt}
+With Eq.~(\ref{eq:param}) the problem has three variables and one linear constraint for each epoch:
+\begin{equation}
+\min_{b\le0,\ \omega_d\ge0,\ \omega_r\ge0}\ 1-\Fh(0)\quad\text{subject to}\quad\Fh'(N)\le0\ \ \forall N\in I,\qquad\Fh(0)\ge0 .
+\end{equation}
+Each further species of Proposition~\ref{prop:species} adds one variable $\omega_i\ge0$; for the chains this is one massive neutrino. Replacing the continuum of constraints by a grid enlarges the feasible set, so the grid value is never above $K$ apart from integration and rounding errors: discretisation errs on the safe side.
+
+Table~\ref{tab:assumptions} shows which assumptions carry the bound. The sign of the dust density is irrelevant at these histories, that of the radiation density matters moderately, and one fluid with $w=-0.95$ and free amplitude lowers it by a factor of three to six. A fluid with $\rho+p\ge0$ and unspecified equation of state removes the bound altogether. The result is thus a statement about $f(R)$ with standard matter content.
+
+\begin{table}[t]
+\caption{$K(2.33)$ for the DESI DR2 mean histories if an assumption is changed (columns: DESI+CMB alone and with Pantheon+, Union3, DESY5). The first row and the two rows with an extra fluid are proved (Sec.~\ref{sec:verification}); the others are numerical. All entries are rounded down.}
+\label{tab:assumptions}
+\centering\small
+\input{generated/tab_assumptions.tex}
+\end{table}
+
+\section{Numerical and continuous verification}
+\label{sec:verification}
+A linear-programming value on a grid is not a proof for the continuous problem. For eight histories, given by exact decimal parameters, we therefore prove $L\le K\le U$. All numbers in the proof are intervals whose end points are integer multiples of $2^{-400}$; every operation rounds the lower end down and the upper end up, and the exponential function is a Taylor sum with a bounded remainder.
+
+\emph{Solutions.} $Y,V,D,P$ of Eq.~(\ref{eq:param}) are enclosed in steps of length $\le1/16$ in $N$. In each step a Taylor polynomial $p$ serves as trial solution. Its defect is bounded over the \emph{whole} step with interval Taylor models of $E$ and of the sources. If $\delta$ bounds the defect divided by $E$, and $\lambda\ge\max(1,|h-1|+2|h|)$, Gr\"onwall's inequality bounds the error after a step of length $\ell$ by $(e_0+\ell\delta)e^{\lambda\ell}$, where $e_0$ is the error at its beginning, for the solution and its derivative.
+
+\emph{Upper side.} For fixed trial values $b\le0$, $\omega_d,\omega_r\ge0$ we verify $\Fh'<0$ on every cell of a subdivision of $I$ and $\Fh(0)>0$. This $\Fh$ is feasible, so $U=1-\Fh(0)$.
+
+\emph{Lower side.} For epochs $N_j\in I$ and weights $\mu_j\ge0$, Eq.~(\ref{eq:param}) gives the identity
+\begin{align}
+1-\Fh(0)={}&\Big[1-Y(0)+\sum_j\mu_jY'(N_j)\Big]+b\Big[\sum_j\mu_jV'(N_j)-V(0)\Big]+\omega_d\Big[\sum_j\mu_jD'(N_j)-D(0)\Big]\nonumber\\
+&+\omega_r\Big[\sum_j\mu_jP'(N_j)-P(0)\Big]-\sum_j\mu_j\Fh'(N_j).
+\label{eq:dual}
+\end{align}
+If the bracket multiplying $b$ is $\le0$ and those multiplying $\omega_d$ and $\omega_r$ are $\ge0$, every feasible $\Fh$ has $1-\Fh(0)\ge L=1-Y(0)+\sum_j\mu_jY'(N_j)$. One epoch (today) suffices for $z_c=1$ and two for $z_c=2.33$. The trial values come from floating-point calculations, but any values that pass the checks prove a bound.
+
+Table~\ref{tab:certified} lists the results. All eight enclosures are narrower than \val{cert:width}, and $E>0$, $R>0$, $h<0$ and $R'/H_0^2<\val{cert:maxRp}$ are verified over whole cells. These are computer-assisted proofs for the listed histories. They rest on the correctness of our code, of integer arithmetic in Python and of the derivation above, which we checked internally with exactly solvable cases, containment tests of the Taylor models against rational bounds for the true values, deliberately wrong inputs and a second method (a global polynomial solution and a Green identity, in floating-point interval arithmetic) that gives the same values; no external check has been made. The same method, with a fourth species, proves the row for $w=-0.95$ in Table~\ref{tab:assumptions}; the zeros in its next row follow from $h<0$.
+
+What is \emph{not} proved: Eq.~(\ref{eq:dual}) implies $|\Fh'(N_j)|\le(U-L)/\mu_j<\val{cert:Fp0}$ for the minimiser at the trial epochs, today among them, but not that $\Fh'$ vanishes there, nor the exact redshift of the contact points. The values of $K$ for the chains, and all other numbers in this paper that are not explicitly called proved, are numerical. Numbers given as lower or upper bounds are rounded in the safe direction, others to the nearest digit. The grid programme that we use for the chains deviates from the enclosures by at most \val{cert:griderr}, downwards. The largest deviation is DESI+CMB+Union3 at $z_c=2.33$, where the grid minimiser violates $\Fh'\le0$ by up to \val{cert:unioverlap} between nodes; this lowers the grid value by \val{cert:uniondiff}, which is invisible at the quoted precision.
+
+\begin{table}[t]
+\caption{Proved enclosures of $K$ for CPL histories at the DESI DR2 mean parameters \cite{DESIDR2II} with $\Omega_r=9.1\times10^{-5}$, dust and radiation. Brackets are rounded outwards. Last column (numerical, not proved): redshift where $\Fh'=0$ for the $z_c=2.33$ minimiser, in addition to $z=0$.}
+\label{tab:certified}
+\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\input{generated/tab_certified.tex}
+\end{table}
+
+Further tests: (a) every relation in Secs.~\ref{sec:framework}--\ref{sec:early} was re-derived by computer algebra from the point-like Lagrangian. (b) We chose \val{rand:n} random admissible pairs of $F$ and densities \emph{first}, without any optimiser, and solved Eq.~(\ref{eq:master}) for $E$; in all cases the actual decrease exceeds $K$ (smallest margin \val{rand:min}, largest ratio $K/$decrease \val{rand:max}). The same holds for \val{nu:models} random models that also contain a massive neutrino. (c) Nine Hu--Sawicki models \cite{HuSawicki2007} and the exponential model with the term $R\,{\rm e}^{2\varepsilon\Lambda/R}$ at the best-fitting parameters of Ref.~\cite{Odintsov2026}, integrated forward, satisfy the inequality.
+
+\paragraph{AI-assisted tools.}
+AI-assisted tools were used for code development, debugging, and testing; the author reviewed and verified the resulting code and computational outputs.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.97\linewidth]{fig1_minimisers.pdf}
+\caption{(a) The $F(z)$ that attains the bound for $z_c=2.33$ and the four mean histories. (b) Its derivative; markers show the epochs where the constraint $F'\le0$ is active, one near $z\simeq1.6$--$2$ and one today.}
+\label{fig:minimisers}
+\end{figure}
+
+\section{Application to DESI DR2}
+\label{sec:desi}
+\subsection{Mean histories}
+In the CPL parametrisation $w(a)=w_0+w_a(1-a)$ and
+\begin{equation}
+E=\Omega_ma^{-3}+\Omega_ra^{-4}+(1-\Omega_m-\Omega_r)\,a^{-3(1+w_0+w_a)}e^{-3w_a(1-a)} .
+\label{eq:cpl}
+\end{equation}
+$\Omega_m$ here is a label of the fitted curve $E(z)$, not an input to the $f(R)$ problem. The mean histories of this subsection are defined by Eq.~(\ref{eq:cpl}), without massive neutrinos, and Theorem~\ref{thm:K} applies to them as stated. We take $z_c=2.33$, the effective redshift of the highest DESI bin, and $z_c=1$ for comparison. According to Table~\ref{tab:certified}, $F$ must have decreased since $z=2.33$ by at least \val{K2pc:cmb}\% (DESI+CMB), \val{K2pc:pan}\% (with Pantheon+), \val{K2pc:uni}\% (Union3) and \val{K2pc:des}\% (DESY5); since $z=1$ by at least \val{K1pc:min}--\val{K1pc:max}\%, depending on the history. Most of the change is required at low redshift: for DESI+CMB, $K(0.5)=\val{Kz0.5:cmb}$, $K(1)=\val{Kz1:cmb}$, $K(2)=\val{Kz2:cmb}$. If also $f_R(z_c)\le0$, the same numbers bound $|f_{R0}|$.
+
+A small departure from \LCDM\ gives a small $K$, but not zero: for constant $w=-0.98$ and $\Omega_m=0.31$, $K(2.33)=\val{Kw-0.98}$\%, and for $w=-1.02$ it is \val{Kw-1.02}\%.
+
+\subsection{Distribution over the public chains}
+We evaluate $K$ for every row of the public DESI DR2 \texttt{base\_w\_wa} chains, produced by the collaboration with \texttt{Cobaya} \cite{Cobaya}. The combination called CMB uses the \textit{Planck} 2018 low-$\ell$ likelihoods \cite{Planck2018V}, the NPIPE CamSpec high-$\ell$ likelihood \cite{Rosenberg2022} and lensing from \textit{Planck} and ACT DR6 \cite{Qu2024,Madhavacheril2024}; the supernova samples are Pantheon+ \cite{Brout2022}, Union3 \cite{Rubin2025} and DESY5 \cite{DESY5}. The priors are uniform, $w_0\in[-3,1]$ and $w_a\in[-3,2]$, with $\sum m_\nu=0.06$~eV. All raw files (60, for 15 data combinations, of which five are used here) match the published SHA-256 sums. The four main combinations have \val{chain:rows} rows; none is thinned, and each carries its chain weight. In the chains one neutrino eigenstate carries the mass of 0.06~eV and the other two are massless, with $N_{\rm eff}=3.044$; $E$ contains the massive one through Eq.~(\ref{eq:nu}). We use the same treatment and Proposition~\ref{prop:species} with three free amplitudes: dust, radiation (photons and massless neutrinos) and the massive eigenstate. Its amplitude is physically tied to that of the photons; leaving it free can only lower $K$, so the bound stays valid. The effect is small: in \val{nu:rows} random rows the neutrino amplitude lowers $K$ by at most \val{nu:col}, and for the mean histories the complete neutrino treatment changes $K$ by less than \val{nu:mean}\%. A separate implementation reproduces \val{chain:indeprows} randomly chosen values to \val{chain:indep}. The effective sample sizes exceed \val{chain:neffmin}.
+
+\begin{table}[t]
+\caption{Distribution of $K$ over the DESI DR2 chains: median and equal-tailed intervals. It is the push-forward of the CPL expansion histories, not a posterior of an $f(R)$ model.}
+\label{tab:chains}
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\input{generated/tab_chains.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.97\linewidth]{fig2_K_of_the_chains.pdf}
+\caption{Medians (numbers), 68\% (thick) and 95\% (thin) intervals of $K$ over the DESI DR2 chains.}
+\label{fig:chains}
+\end{figure}
+
+Table~\ref{tab:chains} and Fig.~\ref{fig:chains} give the result. The following points matter for its use.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Meaning.} The distribution of $K$ is a derived functional of the sampled CPL histories. It is not a posterior for $f(R)$ parameters. The CMB likelihoods in the chains assume general relativity with a parametrised post-Friedmann dark-energy fluid \cite{Fang2008} for the perturbations. In an $f(R)$ model the integrated Sachs--Wolfe effect, lensing and growth would differ, so the same data analysed in $f(R)$ gravity would weight the histories differently.
+\item \emph{Zero.} $K\ge0$ by construction and $K=0$ is reached only on a set of measure zero. A distribution away from zero is therefore not by itself evidence against \LCDM; that evidence is what the likelihood ratio of the CPL fit expresses.
+\item \emph{Burn-in.} The published chain files start at the initial point of the sampler. We quote all rows; dropping the first 30\% of every chain shifts no quoted quantile by more than \val{chain:burnshift} standard deviations.
+\item \emph{(A4).} Rows with $R'\ge0$ somewhere on the interval are outside the theorem. They carry at most \val{chain:Rmaxpc}\% of the weight in the four main combinations and are left out. The programme was feasible for all other rows.
+\item \emph{Priors.} For DESI+CMB, \val{chain:edgepc}\% of the weight lies at $w_a<-2.9$, next to the prior edge $w_a=-3$. The upper tail of $K$ in this combination is prior dependent.
+\item \emph{Supernovae.} For DESY5 the collaboration also provides a chain without the supernovae at $z<0.1$. The median of $K(2.33)$ moves from \val{P2median:des} to \val{P2median:desz}, but the lower end of the 95\% interval falls from \val{P2lo95:des} to \val{P2lo95:desz}. The lower limit thus relies on the low-redshift supernovae.
+\end{itemize}
+
+\section{Completion to early times: a conditional illustration}
+\label{sec:early}
+Everything so far concerns $z\le2.33$. A bound on $|f_{R0}|$ from Corollary~\ref{cor:fr0} needs only $f_R(z_c)\le0$. If one demands more, that $f_R\to0$ in the past \emph{and} a definite expansion at $z>2.33$, larger values follow. They depend on that extrapolation and are not measured by the DESI distances.
+
+\subsection{Modes and thresholds}
+Let $\phi=F-1$ and write $E=\Omega_ma^{-3}+\Omega_ra^{-4}+X$ with true densities. Then
+\begin{equation}
+\phi''+(h-1)\phi'+2h\phi=-X'/E .
+\label{eq:phi}
+\end{equation}
+In matter domination the homogeneous solutions are $a^{s}$ with $s=(5\pm\sqrt{73})/4$, and in radiation domination $a^4$ and $a^{-1}$. For $X\propto a^{-3(1+w_\infty)}$ the driven solution is
+\begin{equation}
+\phi_p=\frac{2(1+w_\infty)}{6w_\infty^2+5w_\infty-2}\frac XE\ \ \text{(matter)},\qquad\phi_p=-\frac{1}{2-3w_\infty}\frac XE\ \ \text{(radiation)} .
+\end{equation}
+The condition $f_R\to0$ removes the decaying mode and leaves $\phi=\phi_p+Cg$ with the growing mode $g$.
+
+\begin{lemma}
+\label{lem:g}
+If $E>0$ and $h<0$, the solution $g$ of the homogeneous equation that grows as $a^4$ in the radiation era has $g>0$ and $g'>0$ at all later times.
+\end{lemma}
+\begin{proof}
+With $P=\sqrt E/a$ one has $P'/P=h-1$ and $(Pg')'=-2hPg$. As $a\to0$, $Pg'\propto a\to0^+$. While $g>0$ the right-hand side is positive, so $Pg'$ increases from zero, $g'>0$, and $g$ stays positive.
+\end{proof}
+
+In the radiation era $\phi_p\propto a^{1-3w_\infty}$ and $g\propto a^4$. For $w_\infty<-1$ the driven part is the smaller one as $a\to0$, so $F'\le0$ at early times requires $C\le0$. Hence $|f_{R0}|\ge-\phi_p(0)$, where $\phi_p$ denotes the solution without growing mode at $a\to0$, with equality if $\phi_p'\le0$ throughout. For $w_\infty>-1$ the driven part dominates at early times and has the stable sign, so $C>0$ is allowed and small values of $|f_{R0}|$ are possible. The exponent of the driven solution meets the growing mode of a \emph{pure matter} era at $w_\infty=-(5+\sqrt{73})/12=\val{thr}$. This number is a property of the matter era only. With radiation present the relevant threshold is $w_\infty=-1$. For $\val{thr}<w_\infty<-1$, solutions exist mathematically, but the least $|f_{R0}|$ grows as stability is imposed further back; for part of the range it exceeds unity, so that $F>0$ fails (for constant $w=-1.05$ and $\Omega_m=0.31$ it is \val{thc:lo} with stability from $z=10^4$ and \val{thc:hi} from $10^7$). The four DESI mean histories have $w_0+w_a$ between \val{winf:min} and \val{winf:max} and are not in this range.
+
+\subsection{Dependence on the extrapolation}
+Table~\ref{tab:early} and Fig.~\ref{fig:early} show the least $|f_{R0}|$ for seven assumptions about $z>2.33$ and the mean histories below. Transitions of $w$ have width $0.3$ in $\ln a$. Two solvers, a second-order equation with fixed steps and a first-order system for $(f_R,f)$ with adaptive steps, agree to better than \val{E:solverdiff}.
+
+\begin{table}[t]
+\caption{Least $|f_{R0}|$ if $f_R\to0$ at early times, for different assumptions above the DESI redshifts, and the corresponding $B_0$ (Sec.~\ref{sec:battye}). Conditional illustration, not a bound from data. The values of $|f_{R0}|$ and $K$ are rounded down. Columns: DESI+CMB alone and with Pantheon+, Union3, DESY5.}
+\label{tab:early}
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\input{generated/tab_early.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.97\linewidth]{fig3_early_time.pdf}
+\caption{Least $|f_{R0}|$ under different assumptions about $z>2.33$ (filled) and the interval bound $K(2.33)$, which needs none of them (open).}
+\label{fig:early}
+\end{figure}
+
+With CPL at all redshifts, $|f_{R0}|\ge\val{E:cpl:min}$--$\val{E:cpl:max}$. This is a consequence of extrapolating CPL to an epoch where dark energy is negligible and unobserved. Letting $w\to-1$ above $z=2.33$ reduces it to \val{E:z2:min}--\val{E:z2:max}. The numbers are not special to the mean parameters: for 120 random chain samples per combination the median is \val{Qcpl:cmb}, \val{Qcpl:pan}, \val{Qcpl:uni} and \val{Qcpl:des} with CPL at all redshifts and \val{Qz2:cmb}, \val{Qz2:pan}, \val{Qz2:uni} and \val{Qz2:des} with the transition at 2.33. In \val{Qcplbad:pan} of the 120 samples with Pantheon+ the all-redshift extrapolation violates $F>0$, i.e.\ no admissible $f(R)$ exists for it.
+
+\subsection{Existence of complete histories near the interval bound}
+Is $K(2.33)$ approached by an $f(R)$ with a complete history? We construct examples as follows. (1) For $z\le2.33$, $E$ is \emph{exactly} the CPL history, Eq.~(\ref{eq:cpl}). (2) The true matter density is $\Omega_m^{\rm true}=(1-x)\Omega_m$. On the interval this is only a relabelling, $X=X_{\rm CPL}+x\Omega_ma^{-3}$. (3) Above $z=2.33$, with $t=(N_c-N)/\Delta$ and $\Delta=0.1$, we set $X'=X'_c(1-3t^2+2t^3)-\Delta X''_c(t-2t^2+t^3)$ for $0<t<1$ and $X'=0$ for $t\ge1$, where $X'_c$ and $X''_c$ are the derivatives at $z=2.33$. $X$ then has two continuous derivatives and is constant before the transition, so that the early universe contains radiation, dust and a constant. (4) $f_R\to0$ as $a\to0$; by Eq.~(\ref{eq:phi}) with $X'=0$, $\phi=Cg$ before the transition. (5) $C$ is the largest value for which $F'\le0$ holds, lowered slightly so that $F'<0$ strictly.
+
+Lemma~\ref{lem:g} then gives $F'=Cg'<0$ at \emph{all} epochs before the transition for $C<0$. There $R'=-9\Omega_m^{\rm true}a^{-3}H_0^2<0$ as well. For the transition and all later epochs, end points included, we enclose the solution as in Sec.~\ref{sec:verification}. This needs $g'/g$ at the start of the transition. For $-2\le h\le-3/2$, which holds at $z>\val{hist:zs}$, $g'/g$ stays between 3.38 and 4, because $(g'/g)'$ is positive at the lower value and a solution above 4 could not tend to 4 as $a\to0$; we propagate both values forward. In this way $F>0$, $f_{RR}>0$, $M^2>0$, $F'<0$ and $R'<0$ are proved for all eight examples at every epoch $0<a\le1$ (Fig.~\ref{fig:complete}). The same enclosures prove $m<\val{hist:m}$ on this domain. These statements hold for the continuum of epochs. In contrast, the values of $\min F$ and $\max m$ in Table~\ref{tab:complete} are numerical diagnostics of the saved profiles, not certified bounds. The proof concerns the five conditions and the bound on $m$ only. It says nothing about agreement with data, and the future $a>1$ is not considered.
+
+\begin{table}[t]
+\caption{Complete histories: CPL mean history exactly at $z\le2.33$, \LCDM-like above. Upper block: matter density of the chain. Lower block: adjusted. $D/D_{\rm GR}$: quasi-static linear growth at $z=0$ relative to $\mu=1$ on the same background, $k$ in $\Mpc$. Last column: change of the matter density in units of the marginal chain error of $\Omega_mh^2$ at fixed $h$. These are mathematical existence examples, not fits. All results in the table are numerical: $|f_{R0}|$, $\min F$ and $\max m$ are read from the saved profiles and rounded to the nearest digit, and the growth ratios and the matter-density shift are numerical estimates. What is proved, $F>0$ and $M^2>0$ among others at every epoch $0<a\le1$, is stated in the text.}
+\label{tab:complete}
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\input{generated/tab_complete.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.97\linewidth]{fig4_complete_histories.pdf}
+\caption{(a) $-f_R$ and (b) $m$ for the complete histories with adjusted (thick) and chain (thin) matter density. The vertical line marks $z=2.33$. All curves have $f_{RR}>0$, $F>0$ and $m<1$.}
+\label{fig:complete}
+\end{figure}
+
+With the chain matter density, $|f_{R0}|$ is \val{E:same:min}--\val{E:same:max}, several times $K$. If the matter density is lowered by \val{deficitpc:min}--\val{deficitpc:max}\%, it drops to \val{ratio:min}--\val{ratio:max} times $K$. So $K$ cannot be raised much by demanding only that a stable early history exists. The examples establish this and nothing more. The change of the matter density is \val{sig:min}--\val{sig:max} marginal standard deviations of $\Omega_mh^2$ in the chains at fixed $h$ (\val{sigOm:min}--\val{sigOm:max} of $\Omega_m$). It raises the sound horizon by \val{rs:min}--\val{rs:max}\% and the distance to last scattering by \val{DM:min}--\val{DM:max}\%, which leaves a shift of the acoustic angle of \val{theta:min}--\val{theta:max}\%, above the \textit{Planck} precision; no parameters were refitted. In the quasi-static approximation the linear growth is \val{g001pc:min}--\val{g001pc:max}\% stronger than in general relativity at $k=0.01\,\Mpc$ and \val{g01pc:min}--\val{g01pc:max}\% at $k=0.1\,\Mpc$. The adjusted examples are therefore not observationally validated DESI fits and not viable cosmologies.
+
+\section{Relation to Battye et al.\ and to other bounds}
+\label{sec:battye}
+Battye, Bolliet and Pace \cite{Battye2018}, following the fluid description of Ref.~\cite{Battye2016}, use
+\begin{equation}
+B=-\frac{f_R'}{\epsilon_H(1+f_R)}=\frac{F'}{hF},\qquad\epsilon_H=-h .
+\end{equation}
+Then $(\ln F)'=-\epsilon_HB$ and $\int_{N_c}^0\epsilon_H\,{\rm d}N=\tfrac12\ln[E(z_c)/E(0)]$. For $\epsilon_H>0$, Theorem~\ref{thm:K} implies
+\begin{equation}
+\max_{0\le z\le z_c}B\ \ge\ -\frac{2\ln(1-K)}{\ln[E(z_c)/E(0)]} .
+\label{eq:floor}
+\end{equation}
+The least possible $\max B$ is obtained directly by bisection, because $\Fh'\ge\beta h\Fh$ is linear in $\Fh$ for fixed $\beta$. Table~\ref{tab:battye} lists both, computed with a shooting and a collocation method that agree to $3\times10^{-4}$.
+
+\begin{table}[t]
+\caption{The parameter $B$ for the mean histories. The last column is of a different kind: it is today's $B_0$ for the solution of Sec.~\ref{sec:early} with CPL at all redshifts.}
+\label{tab:battye}
+\centering\small
+\input{generated/tab_battye.tex}
+\end{table}
+
+Four quantities must be kept apart: the maximum of $B$ over the interval, its floor (\ref{eq:floor}), today's value $B_0$, and $B_0$ under an early-time extrapolation. $K$ constrains the first two. It does \emph{not} constrain $B_0$: the eight minimisers have $F'(0)=0$, and hence $B_0=0$, to numerical accuracy. Only the all-redshift CPL extrapolation yields $B_0=\val{EB:cpl:min}$--$\val{EB:cpl:max}$.
+
+Reference~\cite{Battye2018} finds $B_0<0.006$ for $w=-1$ and $B_0<0.0045$, $|1+w|<0.002$ for constant $w\ne-1$ (95\%). These limits are for designer models with constant $w$ and a prior $w\in[-1,0]$, for which $B(z)$ is fixed by $B_0$, with \textit{Planck} 2015 and earlier BAO data; phantom $w$ is excluded there by a stability criterion for the models considered. They do not apply directly to time-dependent histories that cross $w=-1$, whose $B(z)$ has a different shape. The values of $\max B$ in Table~\ref{tab:battye} are \val{B2:min}--\val{B2:max}, one to two orders of magnitude above the scale of those limits. This may point to tension with growth data, but a conclusion needs a perturbation analysis of these histories, which we have not done. We therefore do not claim that Ref.~\cite{Battye2018} excludes $f(R)$ models with DESI-like histories.
+
+Cluster abundances limit $|f_{R0}|$ to about $10^{-4}$ \cite{Schmidt2009} and more recently to a few $10^{-6}$ \cite{Vogt2025} in the Hu--Sawicki class \cite{HuSawicki2007,Starobinsky2007}, whose background is practically \LCDM. The values here are orders of magnitude larger. The same caveat holds: those analyses assume a different relation between background and $f_R(z)$.
+
+\section{Limitations and levels of viability}
+\label{sec:limits}
+It is useful to separate eight levels: (1)~$F>0$ (no ghost); (2)~$f_{RR}\ge0$; (3)~$M^2>0$; (4)~the required $E(z)$ on the observed interval; (5)~a complete history with a standard early universe; (6)~acceptable linear growth and lensing; (7)~local and astrophysical tests with screening; (8)~a joint likelihood analysis with modified perturbations. The theorem uses (1), (2) and (4), of which (2) drives the bound; it is active at one or two epochs (Fig.~\ref{fig:minimisers}). (3) holds for the minimisers and the complete examples of Sec.~\ref{sec:early}, but fails for three of the four all-redshift CPL extrapolations, where $m$ reaches \val{Em:cpl:max}. (1)--(3) and (5) are proved for eight explicit examples. (6) was estimated only in the quasi-static approximation, and (7) and (8) were not examined.
+
+Further limitations:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $K$ is a necessary amount of evolution. $K<1$ does not make a model viable, and a large $K$ does not exclude one observationally.
+\item The theorem treats $E$ as known and smooth. The application uses the CPL form; another parametrisation that fits the same distances can have a different $K$, because $K$ depends on derivatives of $E$.
+\item Spatial curvature and couplings in the dark sector are excluded by assumption. A further species with prescribed equation of state gives a weaker bound; one with unspecified equation of state removes it (Table~\ref{tab:assumptions}).
+\item The proved enclosures of $K$ refer to eight specific cases with dust and radiation and exact input parameters. The values for the chains, with massive neutrinos, are high-precision numerical results, not proofs.
+\item The bound is on $F(0)/F(z_c)$. Its translation into $|f_{R0}|$ needs $f_R(z_c)\le0$.
+\end{itemize}
+
+\section{Conclusions}
+\label{sec:conclusions}
+An expansion history on a finite redshift interval fixes a sharp lower bound $K(z_c)$ on the fractional decrease of $F=1+f_R$ in metric $f(R)$ gravity with standard matter. It follows from linearity, non-negative densities of conserved species with known redshift dependence, and the signs $F>0$, $f_{RR}\ge0$, $R'<0$. It needs no value of a matter density and no early-time information, and for dust and radiation it is zero only for \LCDM-type histories. It does not survive a fluid with unspecified equation of state. For the DESI DR2 mean CPL histories the decrease between $z=2.33$ and today is at least \val{K2pc:min}--\val{K2pc:max}\%, depending on the history; these lower bounds are proved. This is a property of the specified expansion histories and of the allowed optimisation domain. It is neither an $f(R)$ posterior nor an observational exclusion. The much larger values of $|f_{R0}|$ that follow from CPL at all redshifts are a product of the extrapolation: complete histories exist whose $|f_{R0}|$ is within \val{ratio:max} times $K$, although their matter density and growth were not confronted with data. Whether the required evolution of $F$ is compatible with observations of growth, lensing and local gravity is a separate question that needs a perturbation-level analysis of histories crossing $w=-1$.
+
+\section*{Acknowledgements}
+\ifanonymous\else
+The author received no external grant, research funding or institutional financial support for this work.
+
+\fi
+The author declares no conflict of interest.
+
+This research used data obtained with the Dark Energy Spectroscopic Instrument (DESI). DESI construction and operations is managed by the Lawrence Berkeley National Laboratory. This material is based upon work supported by the U.S. Department of Energy, Office of Science, Office of High-Energy Physics, under Contract No. DE--AC02--05CH11231, and by the National Energy Research Scientific Computing Center, a DOE Office of Science User Facility under the same contract. Additional support for DESI was provided by the U.S. National Science Foundation (NSF), Division of Astronomical Sciences under Contract No. AST-0950945 to the NSF's National Optical-Infrared Astronomy Research Laboratory; the Science and Technology Facilities Council of the United Kingdom; the Gordon and Betty Moore Foundation; the Heising-Simons Foundation; the French Alternative Energies and Atomic Energy Commission (CEA); the National Council of Humanities, Science and Technology of Mexico (CONAHCYT); the Ministry of Science and Innovation of Spain (MICINN), and by the DESI Member Institutions: \href{https://www.desi.lbl.gov/collaborating-institutions}{\nolinkurl{www.desi.lbl.gov/collaborating-institutions}}. The DESI collaboration is honored to be permitted to conduct scientific research on I'oligam Du'ag (Kitt Peak), a mountain with particular significance to the Tohono O'odham Nation. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the U.S. National Science Foundation, the U.S. Department of Energy, or any of the listed funding agencies.
+
+The author used Claude (Anthropic) and ChatGPT (OpenAI) for limited technical assistance during the computational work. The research conception, mathematical derivations, analysis, interpretation, and scientific conclusions are the author's own. The author reviewed and verified the AI-assisted outputs and takes full responsibility for the content.
+
+\section*{Data availability}
+The DESI DR2 cosmology chains analysed in this study were produced by the DESI Collaboration \cite{DESIDR2II} and are openly available at \url{https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params}. DESI data are released under the Creative Commons Attribution 4.0 International licence (CC~BY~4.0). The chains were converted to a compact format without thinning or reweighting, and $K$ was then computed for every row; they are not redistributed here. \ifanonymous The numerical results, proof outputs and figure data of this study will be made openly available; the link is withheld for anonymous review.\else The numerical results, proof outputs and figure data that support the findings of this study are openly available at \url{https://doi.org/10.5281/zenodo.25622137}.\fi
+
+\section*{Code availability}
+\ifanonymous The code will be made openly available; the link is withheld for anonymous review.\else The code is openly available at \url{https://github.com/yahiaalomar/sharp-fR-bound} and archived at \url{https://doi.org/10.5281/zenodo.25622137}.\fi\ It contains all scripts, the configuration, the saved outputs, the figures and the generator of the tables and numbers in this text. One command, \texttt{python scripts/final/run\_all.py -{}-check}, repeats the calculations that need no chain samples, including all computer-assisted proofs, and compares them with the saved results. Their inputs from DESI are the published mean parameters; only the density shifts, sound horizons and distances of the complete histories in Sec.~\ref{sec:early} also use the chain means and errors of the matter density, which are saved in the repository. The original DESI chain files are not included. A documented script downloads them from the official DESI server and checks their SHA-256 sums; separate scripts convert them and compute $K$ for every row. These files are required to reproduce the distribution of $K$ over the chains and its checks (Sec.~\ref{sec:desi}, Table~\ref{tab:chains}, Fig.~\ref{fig:chains}) and the results for random chain samples in Sec.~\ref{sec:early}. Without them, the command above only rebuilds the corresponding table, figure and quoted numbers from saved summaries, which does not verify them independently. Once the separate scripts have processed the chains, the command reads their $K$ values and repeats the statistics, the checks on random rows and the random-sample results; it does not itself compute $K$ for every row. The effective sample sizes and the check of all 60 raw files need further commands, which the documentation gives. The sampling by the DESI Collaboration is not repeated.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}
